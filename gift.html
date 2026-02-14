@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>open this when u feel loved 🤍</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<audio id="bgMusic" src="LANY - you! official video.mp3"></audio>
+
+<body>
+  
+</div>
+<canvas id="rain"></canvas>
+<script>
+
+const canvas = document.getElementById("rain");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let raindrops = [];
+
+for (let i = 0; i < 120; i++) {
+  raindrops.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    length: Math.random() * 20 + 10,
+    speed: Math.random() * 4 + 3,
+    opacity: Math.random() * 0.4 + 0.2
+  });
+}
+
+function drawRain() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = "round";
+
+  for (let i = 0; i < raindrops.length; i++) {
+    let drop = raindrops[i];
+
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(255, 182, 193, ${drop.opacity})`; // pink rain
+    ctx.moveTo(drop.x, drop.y);
+    ctx.lineTo(drop.x, drop.y + drop.length);
+    ctx.stroke();
+
+    drop.y += drop.speed;
+
+    if (drop.y > canvas.height) {
+      drop.y = -20;
+      drop.x = Math.random() * canvas.width;
+    }
+  }
+
+  requestAnimationFrame(drawRain);
+}
+
+drawRain();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+    <h2>haloo sayang 💕</h2>
+    <p class="subtitle">just a little thing for you 💌</p>
+    <p class="subtitle">so… will u be my valentine?</p>
+    <button onclick="nextPage()">yes, please! →</button>
+</div>
+
+<!-- PAGE GAME -->
+<div class="card hidden" id="gamePage">
+    <h3>a little fun before ur surprise 💌</h3>
+    <p>Click the cute cards… let’s see what I’ve got for u!</p>
+    <p>Moves: <span id="moves">0</span></p>
+
+    <div class="game-grid" id="gameGrid"></div>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+    <h2>reasons why i love u</h2>
+    <p class="subtitle">klik satu-satu ya!(っ☉ᴗ☉)っ .</p>
+
+    <div class="reason-item" onclick="unlockReason(this)">💖 yapp, karena kamu itu LUCUUU BANGET</div>
+    <div class="reason-item" onclick="unlockReason(this)">💖 SELALU BAIK</div>
+    <div class="reason-item" onclick="unlockReason(this)">💖 u work so hard, mungkin termasuk juga yaa??</div>
+    <div class="reason-item" onclick="unlockReason(this)">💖 kamu selalu buat aku nyaman </div>
+    <div class="reason-item" onclick="unlockReason(this)">💖 intinya aku selalu bangga sama kamu hehe wopyuu</div>
+
+    <button id="letterBtn" onclick="showLetter()" disabled>
+        Open Your Letter
+    </button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+    <h2>Happy valentine to the man who owns my heart 🤍💌</h2>
+    <div id="letterContent"></div> <!-- tempat munculnya teks letter -->
+</div>
+
+<script src="main.js"></script>
+
+</body> 
+</html>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+    <h2>hmmm...</h2>
+    <p>
+        sayang ga sama aku? 💗
+    </p>
+
+    <button onclick="finalAnswer()">sayang</button>
+</div>
